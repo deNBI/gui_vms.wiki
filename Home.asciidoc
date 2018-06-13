@@ -1,0 +1,101 @@
+Hallo,
+
+Hier sind nun die ersten Anleitungen zum Installieren von Weiterleitungenssoftwaer fuer graphische Oberflaechen auf einer Ubuntu-VM.
+
+## Vorbereitung:
+Es muss ebenfalls eine Graphische Oberflaeche mitinstalliert werden. Wir verwenden hier XFCE, dies kann jedoch auch durch z.B. Gnome ersetzt werden. 
+
+> sudo apt install xfce4
+
+## X2Go:
+
+### Server:
+Zunaechst muss Ubuntu das X2Go-Repository bekannt sein:
+
+> sudo add-apt-repository ppa:x2go/stable
+
+> sudo apt-get update
+
+Anschließend kann der Server Installiert werden:
+
+> sudo apt-get install x2goserver x2goserver-xsession
+
+### Client:
+Dieser muss von der X2Go-Webseite heruntergeladen werden:
+ 
+> https://wiki.x2go.org/doku.php/doc:installation:x2goclient
+
+Nach der Installation muss der Client gestartet werden:
+----
+Sitzung->Neue Sitzung
+
+----
+----
+Host-Adresse eintragen, sowie ubuntu als Login und den RSA-/DSA-Schluessel angeben
+
+----
+----
+mit ok bestaetigen und rechts auf die Sitzung klicken
+
+----
+----
+fertig
+----
+
+
+## Tiger-VNC
+
+Server und Client werden am einfachsten beide auf den Server installiert:
+
+> wget "https://bintray.com/tigervnc/stable/download_file?file_path=ubuntu-16.04LTS%2Famd64%2Ftigervncserver_1.8.0-1ubuntu1_amd64.deb"
+
+>  wget "https://bintray.com/tigervnc/stable/download_file?file_path=ubuntu-16.04LTS%2Famd64%2Fxtigervncviewer_1.8.0-1ubuntu1_amd64.deb"
+
+> sudo dpkg -i download_file\?file_path\=ubuntu-16.04LTS%2Famd64%2Ftigervncserver_1.8.0-1ubuntu1_amd64.deb
+
+> sudo apt-get -f install
+
+> sudo dpkg -i download_file\?file_path\=ubuntu-16.04LTS%2Famd64%2Fxtigervncviewer_1.8.0-1ubuntu1_amd64.deb
+
+> sudo apt-get -f install
+
+> rm -r download_file\?file_path\=ubu*
+
+### Ubuntu/Linux
+
+Nun kann mit dem Befehl ssh -XC -i .... eine Verbindung zum Server aufgemacht werden. Durch das Aufrufen von 3 Befehlen kann nun eine Verbindung zur Graphischen Oberflaeche aufgebaut werden:
+
+> tigervncserver; xtigervncviewer; tigervncserver -kill :1
+
+Es muss ein Passwort beim ersten Start generiert werden, view-only wird nicht benoetigt.
+
+### Windows
+
+Es wird hierzu Protable Putty und Portable VcXsrv benoetigt:
+
+> https://www.heise.de/download/product/putty-portable-48885
+
+> https://sourceforge.net/projects/portable-x-server/
+
+Zunaechst muss der X-Server gestartet werden (VcXsrv). Es sollte sich ein schwarzes Fenster oeffnen. Im Anschluss wird Portable Putty lokal installiert. Fuer Putty muss der RSA-Key einmal umformatiert werden. Dies erfolgt durch den Putty Keygen. Dieser befindet unter PuTTYPortable/App/putty. In Conversion->Import Key wird der RSA-Key ausgewaehlt, entschluesselt und im Anschluss auf Save private key exportiert.
+
+Putty wird nun gestartet, um ein Scheinprofil zu erstellen:
+
+> this unter Saved Sessions eintragen und rechts auf den Save-Button druecken
+
+Danach wird Putty vorerst beendet. In dem Unterordner Data/settings wird in die Datei putty.reg mit dem Editor folgendes ausgetauscht:
+
+> [HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\this]
+
+> "HostName"="SERVER-IP"
+
+> "PublicKeyFile"="C:\\Users\\Mustermann\\Documents\\openstack.ppk"
+
+> "X11Forward"=dword:00000001
+
+> "X11Display"="localhost:0.0"
+
+> "X11AuthType"=dword:00000001
+
+Die Eintraege SERVER-IP und MUSTERMANN\\Documents\\openstack.ppk muessen ersaetzt werden.
+Im Anschluss startet man Putty und waehlt das Profil this aus und laedt dieses. Nach dem Start ist wie unter Linux zu verfahren. Es muss darauf geachtet werden, das der X-Server an ist, sonst kann kein Bild uebertragen werden.
