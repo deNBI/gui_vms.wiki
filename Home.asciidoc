@@ -67,7 +67,9 @@ Nun kann mit dem Befehl ssh -XC -i .... eine Verbindung zum Server aufgemacht we
 
 > tigervncserver; xtigervncviewer; tigervncserver -kill :1
 
-Es muss ein Passwort beim ersten Start generiert werden, view-only wird nicht benoetigt.
+Es muss ein Passwort beim ersten Start generiert werden, view-only wird nicht benoetigt. Im Client wird als Adresse folgendes eingetragen:
+
+> localhost:1
 
 ### Windows
 
